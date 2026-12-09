@@ -93,8 +93,8 @@ export default function Navbar() {
           : "bg-background/85 shadow-lg shadow-primary/5 border-primary/10",
       )}
     >
-      <div className="container mx-auto px-4">
-        <div className="flex h-20 items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex h-16 sm:h-20 items-center justify-between">
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
@@ -178,18 +178,19 @@ export default function Navbar() {
                 asChild
                 className="bg-gradient-to-r from-primary to-indigo-600 hover:from-primary/90 hover:to-indigo-700 transition-all duration-300 shadow-lg hover:shadow-xl border border-primary/20 hover:border-primary/30"
               >
-                <a href="/ab-cv01.pdf" download="Abuzar_Khan_CV.pdf">
+                <a href="/ab-cv01.pdf" download="Abuzar_Waris_Khan_CV.pdf">
                   <Download className="mr-2 h-4 w-4" /> Resume
                 </a>
               </Button>
             </motion.div>
           </nav>
 
-          <div className="flex md:hidden items-center space-x-3">
+          <div className="flex md:hidden items-center space-x-2">
             <ModeToggle />
             <Button
               variant="ghost"
               size="icon"
+              aria-label="Toggle navigation menu"
               onClick={() => setIsOpen(!isOpen)}
               className="hover:bg-primary/10 hover:shadow-md transition-all duration-300 border border-transparent hover:border-primary/20"
             >
@@ -211,9 +212,9 @@ export default function Navbar() {
           animate={{ opacity: 1, height: "auto" }}
           exit={{ opacity: 0, height: 0 }}
           transition={{ duration: 0.3 }}
-          className="fixed top-20 left-0 right-0 z-40 md:hidden border-t border-primary/10"
+          className="fixed top-16 sm:top-20 left-0 right-0 z-40 md:hidden border-t border-primary/10 max-h-[calc(100vh-4rem)] overflow-y-auto"
         >
-          <div className="flex flex-col space-y-1 px-4 py-6 bg-background/95 backdrop-blur-xl border-b border-primary/5 shadow-xl">
+          <div className="flex flex-col space-y-1 px-4 py-5 bg-background/95 backdrop-blur-xl border-b border-primary/5 shadow-xl">
             {navLinks.map((link, index) => (
               <motion.div
                 key={link.name}
@@ -251,7 +252,7 @@ export default function Navbar() {
                 asChild
                 className="w-full bg-gradient-to-r from-primary to-indigo-600 hover:from-primary/90 hover:to-indigo-700 transition-all duration-300 shadow-lg border border-primary/20"
               >
-                <a href="/ab-cv01.pdf" download="Abuzar_Khan_CV.pdf">
+                <a href="/ab-cv01.pdf" download="Abuzar_Waris_Khan_CV.pdf" onClick={() => setIsOpen(false)}>
                   <Download className="mr-2 h-4 w-4" /> Download Resume
                 </a>
               </Button>

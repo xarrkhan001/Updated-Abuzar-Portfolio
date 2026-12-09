@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { motion, AnimatePresence } from "framer-motion"
+import { motion } from "framer-motion"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { ExternalLink, Code2, ArrowRight, Play, X } from "lucide-react"
@@ -17,70 +17,68 @@ import {
 
 const projects = [
   {
-    title: "MediCore PMS",
+    title: "Sehatkor: Healthcare & Telemedicine Platform",
     description:
-      "A high-end retail and wholesale Pharmacy Management System. Manage inventory, client/customer records, detailed reporting, and daily notifications. Features a secure admin control system for temporary access management.",
-    tags: ["Pharmacy Management", "Desktop App", "Offline-Hybrid", "Inventory"],
+      "Live healthcare marketplace (sehatkor.pk) connecting patients with doctors, labs, and pharmacies; featuring real-time WebSocket chat, JWT auth, granular RBAC, and appointment scheduling.",
+    tags: ["Healthcare", "TypeScript", "React.js", "Node.js", "MongoDB", "WebSocket", "Redux Toolkit", "Docker", "NGINX"],
+    image: "/images/projects.jpg",
+    liveLink: "https://sehatkor.pk/",
+  },
+  {
+    title: "Medicore PMS: Enterprise Desktop Pharmacy Management System",
+    description:
+      "Offline-first desktop POS live across 13 retail pharmacies, automating billing, batch inventory, and financial reports, with hybrid SQLite-to-PostgreSQL cloud sync.",
+    tags: ["Desktop POS", "Electron.js", "React.js", "TypeScript", "Node.js", "PostgreSQL", "SQLite", "Docker"],
     image: "/images/pms-thumbnail.png",
     video: "/abu.mp4",
   },
   {
-    title: "Sehat Kor",
+    title: "KCD Notify: Institutional Administration & Broadcast System",
     description:
-      "Sehat Kor is a not-for-profit digital platform by Sehat Kor Foundation, built to connect healthcare providers with patients in a transparent, accessible, and meaningful way. Our mission is to make healthcare easier to reach, understand, and trust.",
-    tags: ["Healthcare", "Non-Profit", "React", "Full Stack", "Next.js"],
-    image: "/images/projects.jpg",
-    liveLink: "https://sehatkor.pk/",
+      "Cut result distribution from days to seconds for 1,000+ students and faculty via an automated Email/WhatsApp Business API broadcast engine and RBAC admin dashboard.",
+    tags: ["Broadcast System", "TypeScript", "React.js", "Node.js", "Express.js", "MongoDB", "WhatsApp API", "GitHub Actions"],
+    image: "/images/projects6.webp",
+    liveLink: "https://kcd-notify-5jq3.vercel.app/login",
   },
-
   {
     title: "Legal Assistant",
     description:
-      "An AI-powered platform that generates and edits legal documents like Word and PDF files. Developed under CoderBrill, I contributed to this project by enhancing user interaction and refining document workflow experiences.",
-    tags: ["AI", "LegalTech", "Next.js", "UI/UX", "PDF/Word"],
+      "AI-powered Legal Document Management platform that generates and edits Word and PDF legal documents. Led frontend engineering under CodeBrill with TypeScript, React.js, Next.js, and Tailwind CSS.",
+    tags: ["AI LegalTech", "TypeScript", "Next.js", "React.js", "Tailwind CSS", "PDF/Word"],
     image: "/images/projects3.webp",
     liveLink: "https://app.legalassistant.au/",
   },
   {
     title: "PodBCN",
     description:
-      "Built a component where users can create an account and add all their social media links in one place, making it easy to share multiple profiles at once.",
-    tags: ["Frontend", "React", "Next.js", "UI/UX"],
+      "Full-stack social link hub platform where creators and teams manage accounts and share multiple social media profiles through a single customizable page.",
+    tags: ["SaaS", "React.js", "Next.js", "TypeScript", "UI/UX"],
     image: "/images/projects1.webp",
     liveLink: "https://podbcn.techemulsion.com/",
   },
   {
     title: "Rains E-commerce",
     description:
-      "An e-commerce platform selling products like jackets, purses, and other items designed specifically for rainy weather. Worked extensively on the frontend to enhance the user experience.",
-    tags: ["E-commerce", "Frontend", "React", "UI/UX"],
+      "Modern e-commerce storefront featuring waterproof outerwear and accessories, engineered for responsive high-conversion shopping experiences across devices.",
+    tags: ["E-commerce", "React.js", "Frontend", "Responsive UI"],
     image: "/images/projects2.webp",
     liveLink: "https://www.rains.com/",
   },
-
   {
     title: "Hospital Management System",
     description:
-      "A comprehensive hospital management system with patient registration, appointment scheduling, medical records, staff management, billing, and real-time dashboard analytics.",
-    tags: ["Healthcare", "Management System", "React", "Full Stack", "Next.js"],
+      "Comprehensive hospital management system with patient registration, appointment scheduling, medical records, staff management, billing, and real-time analytics.",
+    tags: ["Healthcare", "Next.js", "React.js", "Full Stack"],
     image: "/images/projects5.webp",
     liveLink: "https://hospital-management-wheat-iota.vercel.app/",
   },
   {
     title: "Dukaan E-commerce",
     description:
-      "A modern e-commerce platform built with Next.js featuring product catalog, shopping cart, user authentication, payment integration, order management, and comprehensive admin dashboard for online store operations.",
-    tags: ["E-commerce", "Next.js", "Full Stack", "Payment Integration", "Admin Dashboard"],
+      "Modern full-stack e-commerce platform built with Next.js featuring product catalog, shopping cart, authentication, order management, and admin dashboard.",
+    tags: ["E-commerce", "Next.js", "Full Stack", "Admin Dashboard"],
     image: "/images/projects5.jpg",
     liveLink: "https://dukaan-henna.vercel.app/",
-  },
-  {
-    title: "KCD Notify",
-    description:
-      "Administration web app that digitized result distribution for Khyber College of Dentistry, replacing manual processes and reducing notification delivery time from days to seconds. Features automated Email and WhatsApp broadcast with a secure RBAC admin dashboard.",
-    tags: ["MERN Stack", "Node.js", "Email API", "WhatsApp API", "React.js"],
-    image: "/images/projects6.webp",
-    liveLink: "https://kcd-notify-5jq3.vercel.app/login",
   },
 ]
 
@@ -93,7 +91,7 @@ export default function Projects() {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.2,
+        staggerChildren: 0.12,
       },
     },
   }
@@ -104,16 +102,16 @@ export default function Projects() {
   }
 
   return (
-    <section id="projects" className="py-16 relative">
-      <div className="absolute top-40 right-20 w-80 h-80 bg-primary/5 rounded-full blur-3xl -z-10"></div>
-      <div className="absolute bottom-40 left-20 w-80 h-80 bg-purple-500/5 rounded-full blur-3xl -z-10"></div>
+    <section id="projects" className="py-12 md:py-16 relative overflow-x-hidden">
+      <div className="absolute top-40 right-20 w-80 h-80 bg-primary/5 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+      <div className="absolute bottom-40 left-20 w-80 h-80 bg-purple-500/5 rounded-full blur-3xl -z-10 pointer-events-none"></div>
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
         viewport={{ once: true }}
-        className="space-y-10"
+        className="space-y-8 md:space-y-10"
       >
         <div className="text-center space-y-4">
           <motion.div
@@ -130,9 +128,9 @@ export default function Projects() {
             whileInView={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.3 }}
             viewport={{ once: true }}
-            className="text-3xl md:text-4xl font-bold"
+            className="text-2xl sm:text-3xl md:text-4xl font-bold"
           >
-            Featured Projects
+            Key Projects
           </motion.h2>
           <motion.div
             initial={{ width: 0 }}
@@ -146,9 +144,9 @@ export default function Projects() {
             whileInView={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.5 }}
             viewport={{ once: true }}
-            className="text-muted-foreground max-w-2xl mx-auto"
+            className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto"
           >
-            Explore my recent projects showcasing my skills in web development, desktop applications, and more.
+            Production web platforms, offline-first desktop POS systems, and enterprise applications built across healthcare, legal-tech, and commerce.
           </motion.p>
         </div>
 
@@ -157,18 +155,18 @@ export default function Projects() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
         >
           {projects.map((project, index) => (
             <motion.div
               key={index}
               variants={itemVariants}
-              whileHover={{ y: -12, transition: { duration: 0.3 } }}
+              whileHover={{ y: -8, transition: { duration: 0.3 } }}
               className="group"
             >
               <Card className="glass-card h-full flex flex-col overflow-hidden hover:border-primary/40 transition-all duration-500 shadow-xl hover:shadow-2xl hover:shadow-primary/10">
                 <div
-                  className="relative overflow-hidden h-48 cursor-pointer"
+                  className={`relative overflow-hidden h-44 sm:h-48 ${project.video ? "cursor-pointer" : ""}`}
                   onClick={() => {
                     if (project.video) {
                       setSelectedVideo(project.video)
@@ -185,33 +183,33 @@ export default function Projects() {
                   <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-40 group-hover:opacity-70 transition-opacity duration-300"></div>
 
                   {project.video && (
-                    <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 bg-primary/20 backdrop-blur-[2px]">
-                      <div className="bg-white/20 p-4 rounded-full border border-white/40 shadow-2xl backdrop-blur-md">
-                        <Play className="h-8 w-8 text-white fill-white" />
+                    <div className="absolute inset-0 flex items-center justify-center opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-all duration-300 bg-primary/20 backdrop-blur-[1px]">
+                      <div className="bg-white/25 p-3 sm:p-4 rounded-full border border-white/40 shadow-2xl backdrop-blur-md">
+                        <Play className="h-6 w-6 sm:h-8 sm:w-8 text-white fill-white" />
                       </div>
                     </div>
                   )}
 
                   <div className="absolute top-2 right-2">
-                    <Badge variant="secondary" className="bg-background/80 backdrop-blur-sm shadow-sm">
+                    <Badge variant="secondary" className="bg-background/85 backdrop-blur-sm shadow-sm text-xs">
                       <Code2 className="h-3 w-3 mr-1" /> {project.tags[0]}
                     </Badge>
                   </div>
                 </div>
-                <CardHeader>
-                  <CardTitle className="group-hover:text-primary transition-colors duration-300 flex items-center gap-2">
+                <CardHeader className="p-4 sm:p-6 pb-2 sm:pb-3">
+                  <CardTitle className="group-hover:text-primary transition-colors duration-300 text-lg sm:text-xl leading-snug">
                     {project.title}
                   </CardTitle>
-                  <CardDescription className="flex flex-wrap gap-2 pt-2">
+                  <CardDescription className="flex flex-wrap gap-1.5 pt-2">
                     {project.tags.slice(1).map((tag, idx) => (
-                      <Badge key={idx} variant="outline" className="bg-primary/5 shadow-sm">
+                      <Badge key={idx} variant="outline" className="bg-primary/5 shadow-sm text-xs">
                         {tag}
                       </Badge>
                     ))}
                   </CardDescription>
                 </CardHeader>
-                <CardContent className="flex-grow">
-                  <p className="text-muted-foreground line-clamp-4">{project.description}</p>
+                <CardContent className="flex-grow p-4 sm:p-6 pt-1 sm:pt-2">
+                  <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">{project.description}</p>
                 </CardContent>
                 <CardFooter className="flex gap-2 border-t p-4 mt-auto">
                   {project.liveLink ? (
@@ -247,13 +245,13 @@ export default function Projects() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.6 }}
+          transition={{ duration: 0.5, delay: 0.4 }}
           viewport={{ once: true }}
           className="text-center"
         >
-          <Button asChild variant="outline" className="mt-8 group shadow-sm hover:shadow-md">
-            <a href="https://abu-zar-latest-portfolio-radixui.vercel.app/" target="_blank" rel="noopener noreferrer">
-              View More Projects
+          <Button asChild variant="outline" className="mt-4 group shadow-sm hover:shadow-md">
+            <a href="https://github.com/xarrkhan001" target="_blank" rel="noopener noreferrer">
+              View More on GitHub
               <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
             </a>
           </Button>
@@ -261,33 +259,34 @@ export default function Projects() {
 
         {/* Video Dialog */}
         <Dialog open={!!selectedVideo} onOpenChange={(open) => !open && setSelectedVideo(null)}>
-          <DialogContent className="max-w-3xl p-0 overflow-hidden bg-black border-none ring-offset-0 focus:ring-0">
-            <DialogHeader className="sr-only">
-              <DialogTitle>{selectedTitle}</DialogTitle>
-              <DialogDescription>Video demo for {selectedTitle}</DialogDescription>
+          <DialogContent className="w-[95vw] max-w-3xl p-0 overflow-hidden bg-black border-none ring-offset-0 focus:ring-0 rounded-xl">
+            <DialogHeader className="flex flex-row items-center justify-between px-4 py-3 bg-zinc-900 border-b border-white/10">
+              <DialogTitle className="text-sm sm:text-base font-semibold text-white pr-6 truncate">
+                {selectedTitle}
+              </DialogTitle>
+              <DialogDescription className="sr-only">Video demo for {selectedTitle}</DialogDescription>
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label="Close video dialog"
+                className="text-white hover:bg-white/20 transition-colors rounded-full h-8 w-8 shrink-0"
+                onClick={() => setSelectedVideo(null)}
+              >
+                <X className="h-4 w-4" />
+              </Button>
             </DialogHeader>
-            <div className="relative aspect-video w-full group">
+            <div className="relative aspect-video w-full bg-black">
               {selectedVideo && (
                 <video
                   src={selectedVideo}
                   controls
                   autoPlay
+                  playsInline
                   className="w-full h-full"
                 >
                   Your browser does not support the video tag.
                 </video>
               )}
-              <Button
-                variant="ghost"
-                size="icon"
-                className="absolute top-4 right-4 text-white hover:bg-white/20 transition-colors z-50 backdrop-blur-sm rounded-full"
-                onClick={() => setSelectedVideo(null)}
-              >
-                <X className="h-6 w-6" />
-              </Button>
-            </div>
-            <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/80 to-transparent">
-              <h3 className="text-xl font-bold text-white">{selectedTitle}</h3>
             </div>
           </DialogContent>
         </Dialog>
@@ -295,4 +294,3 @@ export default function Projects() {
     </section>
   )
 }
-
