@@ -6,53 +6,68 @@ import { Badge } from "@/components/ui/badge"
 
 const skillCategories = [
   {
-    title: "Web Development",
+    title: "Languages & Frontend",
     icon: "💻",
     skills: [
-      { name: "JavaScript", type: "Expert" },
-      { name: "TypeScript", type: "" },
-      { name: "React.js", type: "" },
-      { name: "Next.js", type: "" },
-      { name: "Vue.js", type: "" },
-      { name: "HTML/CSS", type: "" },
-      { name: "Tailwind CSS", type: "" },
-      { name: "MUI", type: "" },
-      { name: "APIs Integration", type: "" },
-      { name: "GraphQL", type: "" },
-      { name: "Redux Toolkit", type: "" },
+      { name: "JavaScript (ES6+)" },
+      { name: "TypeScript" },
+      { name: "Python" },
+      { name: "SQL" },
+      { name: "React.js" },
+      { name: "Next.js" },
+      { name: "Vue.js" },
+      { name: "Redux Toolkit" },
+      { name: "Tailwind CSS" },
+      { name: "HTML5" },
+      { name: "CSS3" },
     ],
   },
   {
-    title: "Backend & Databases",
-    icon: "🔧",
+    title: "Backend, Auth & Databases",
+    icon: "🗄️",
     skills: [
-      { name: "Node.js", type: "" },
-      { name: "Express.js", type: "" },
-      { name: "MongoDB", type: "" },
-      { name: "Firebase", type: "" },
-      { name: "Sanity", type: "" },
+      { name: "Node.js" },
+      { name: "Express.js" },
+      { name: "REST APIs" },
+      { name: "JWT Authentication" },
+      { name: "RBAC" },
+      { name: "MongoDB" },
+      { name: "PostgreSQL" },
+      { name: "Prisma ORM" },
+      { name: "SQLite" },
     ],
   },
   {
-    title: "Animation & UI",
-    icon: "✨",
+    title: "Mobile & Desktop",
+    icon: "📱",
     skills: [
-      { name: "Framer Motion", type: "" },
-      { name: "Vuetify", type: "" },
-      { name: "Shadcn UI", type: "" },
-      { name: "Radix UI", type: "" },
-      { name: "Responsive Design", type: "" },
+      { name: "React Native" },
+      { name: "Electron.js" },
+      { name: "Offline-First Sync" },
+      { name: "Responsive UI" },
     ],
   },
   {
-    title: "Languages",
-    icon: "🌐",
+    title: "DevOps, Cloud & Tools",
+    icon: "🚀",
     skills: [
-      { name: "English", type: "" },
-      { name: "Urdu", type: "" },
-      { name: "Pashto", type: "" },
+      { name: "Docker" },
+      { name: "GitHub Actions (CI/CD)" },
+      { name: "NGINX" },
+      { name: "AWS" },
+      { name: "Git" },
+      { name: "Jest" },
+      { name: "Agile/Scrum" },
     ],
   },
+]
+
+const proficiencies = [
+  { label: "Frontend (React / Next.js / Vue.js)", value: 95 },
+  { label: "Backend & REST APIs (Node / Express)", value: 90 },
+  { label: "Databases & ORM (MongoDB / PostgreSQL / Prisma)", value: 88 },
+  { label: "Mobile & Desktop (React Native / Electron.js)", value: 85 },
+  { label: "DevOps & CI/CD (Docker / GitHub Actions / NGINX)", value: 82 },
 ]
 
 export default function Skills() {
@@ -72,16 +87,16 @@ export default function Skills() {
   }
 
   return (
-    <section id="skills" className="py-16 relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl -z-10"></div>
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-purple-500/5 rounded-full blur-3xl -z-10"></div>
+    <section id="skills" className="py-12 md:py-16 relative overflow-x-hidden">
+      <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+      <div className="absolute bottom-0 left-0 w-96 h-96 bg-purple-500/5 rounded-full blur-3xl -z-10 pointer-events-none"></div>
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
         viewport={{ once: true }}
-        className="space-y-10"
+        className="space-y-8 md:space-y-10"
       >
         <div className="text-center space-y-4">
           <motion.div
@@ -98,9 +113,9 @@ export default function Skills() {
             whileInView={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.3 }}
             viewport={{ once: true }}
-            className="text-3xl md:text-4xl font-bold"
+            className="text-2xl sm:text-3xl md:text-4xl font-bold"
           >
-            Skills & Technologies
+            Technical Skills
           </motion.h2>
           <motion.div
             initial={{ width: 0 }}
@@ -111,94 +126,36 @@ export default function Skills() {
           ></motion.div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.5 }}
+            transition={{ duration: 0.5, delay: 0.3 }}
             viewport={{ once: true }}
-            className="md:col-span-1"
+            className="lg:col-span-1"
           >
             <Card className="h-full border-primary/10 hover:border-primary/30 transition-colors duration-300 shadow-lg">
-              <CardHeader>
-                <CardTitle className="text-xl">Technical Proficiency</CardTitle>
+              <CardHeader className="p-4 sm:p-6 pb-2 sm:pb-4">
+                <CardTitle className="text-lg sm:text-xl">Technical Proficiency</CardTitle>
               </CardHeader>
-              <CardContent className="space-y-6">
-                <div className="space-y-1">
-                  <div className="flex justify-between">
-                    <span className="text-sm font-medium">Frontend</span>
-                    <span className="text-xs text-muted-foreground">95%</span>
+              <CardContent className="p-4 sm:p-6 pt-2 space-y-5">
+                {proficiencies.map((item, idx) => (
+                  <div key={item.label} className="space-y-1.5">
+                    <div className="flex justify-between gap-2">
+                      <span className="text-xs sm:text-sm font-medium">{item.label}</span>
+                      <span className="text-xs text-muted-foreground shrink-0">{item.value}%</span>
+                    </div>
+                    <div className="h-2 w-full bg-muted rounded-full overflow-hidden">
+                      <motion.div
+                        initial={{ width: 0 }}
+                        whileInView={{ width: `${item.value}%` }}
+                        transition={{ duration: 0.9, delay: 0.2 + idx * 0.1 }}
+                        viewport={{ once: true }}
+                        className="h-full bg-gradient-to-r from-primary to-purple-600 rounded-full"
+                      ></motion.div>
+                    </div>
                   </div>
-                  <div className="h-2 w-full bg-muted rounded-full overflow-hidden">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      whileInView={{ width: "95%" }}
-                      transition={{ duration: 1, delay: 0.6 }}
-                      viewport={{ once: true }}
-                      className="h-full bg-gradient-to-r from-primary to-purple-600 rounded-full"
-                    ></motion.div>
-                  </div>
-                </div>
-                <div className="space-y-1">
-                  <div className="flex justify-between">
-                    <span className="text-sm font-medium">Backend</span>
-                    <span className="text-xs text-muted-foreground">80%</span>
-                  </div>
-                  <div className="h-2 w-full bg-muted rounded-full overflow-hidden">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      whileInView={{ width: "80%" }}
-                      transition={{ duration: 1, delay: 0.7 }}
-                      viewport={{ once: true }}
-                      className="h-full bg-gradient-to-r from-primary to-purple-600 rounded-full"
-                    ></motion.div>
-                  </div>
-                </div>
-                <div className="space-y-1">
-                  <div className="flex justify-between">
-                    <span className="text-sm font-medium">UI/UX</span>
-                    <span className="text-xs text-muted-foreground">90%</span>
-                  </div>
-                  <div className="h-2 w-full bg-muted rounded-full overflow-hidden">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      whileInView={{ width: "90%" }}
-                      transition={{ duration: 1, delay: 0.8 }}
-                      viewport={{ once: true }}
-                      className="h-full bg-gradient-to-r from-primary to-purple-600 rounded-full"
-                    ></motion.div>
-                  </div>
-                </div>
-                <div className="space-y-1">
-                  <div className="flex justify-between">
-                    <span className="text-sm font-medium">React/Next.js</span>
-                    <span className="text-xs text-muted-foreground">95%</span>
-                  </div>
-                  <div className="h-2 w-full bg-muted rounded-full overflow-hidden">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      whileInView={{ width: "95%" }}
-                      transition={{ duration: 1, delay: 0.9 }}
-                      viewport={{ once: true }}
-                      className="h-full bg-gradient-to-r from-primary to-purple-600 rounded-full"
-                    ></motion.div>
-                  </div>
-                </div>
-                <div className="space-y-1">
-                  <div className="flex justify-between">
-                    <span className="text-sm font-medium">Vue.js</span>
-                    <span className="text-xs text-muted-foreground">85%</span>
-                  </div>
-                  <div className="h-2 w-full bg-muted rounded-full overflow-hidden">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      whileInView={{ width: "85%" }}
-                      transition={{ duration: 1, delay: 1 }}
-                      viewport={{ once: true }}
-                      className="h-full bg-gradient-to-r from-primary to-purple-600 rounded-full"
-                    ></motion.div>
-                  </div>
-                </div>
+                ))}
               </CardContent>
             </Card>
           </motion.div>
@@ -208,29 +165,27 @@ export default function Skills() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            className="md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6"
+            className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-5 md:gap-6"
           >
             {skillCategories.map((category, index) => (
               <motion.div key={index} variants={itemVariants} whileHover={{ y: -5, transition: { duration: 0.2 } }}>
-                <Card className="h-full border-primary/10 hover:border-primary/30 transition-colors duration-300 overflow-hidden shadow-md hover:shadow-lg">
-                  <div className="absolute top-0 right-0 w-20 h-20 bg-primary/5 rounded-full -translate-y-1/2 translate-x-1/2"></div>
-                  <CardHeader className="pb-2">
+                <Card className="h-full border-primary/10 hover:border-primary/30 transition-colors duration-300 overflow-hidden shadow-md hover:shadow-lg relative">
+                  <div className="absolute top-0 right-0 w-20 h-20 bg-primary/5 rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
+                  <CardHeader className="p-4 sm:p-6 pb-2">
                     <div className="flex items-center gap-2">
-                      <span className="text-2xl">{category.icon}</span>
-                      <CardTitle>{category.title}</CardTitle>
+                      <span className="text-xl sm:text-2xl">{category.icon}</span>
+                      <CardTitle className="text-lg sm:text-xl">{category.title}</CardTitle>
                     </div>
                   </CardHeader>
-                  <CardContent>
+                  <CardContent className="p-4 sm:p-6 pt-2">
                     <div className="flex flex-wrap gap-2">
                       {category.skills.map((skill, idx) => (
                         <motion.div key={idx} whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                           <Badge
-                            key={idx}
                             variant="secondary"
-                            className="px-3 py-1.5 bg-primary/5 hover:bg-primary/10 transition-colors shadow-sm"
+                            className="px-2.5 py-1 sm:px-3 sm:py-1.5 text-xs sm:text-sm bg-primary/5 hover:bg-primary/10 transition-colors shadow-sm"
                           >
                             {skill.name}
-                            {skill.type && <span className="ml-1 text-xs opacity-70">({skill.type})</span>}
                           </Badge>
                         </motion.div>
                       ))}
@@ -245,4 +200,3 @@ export default function Skills() {
     </section>
   )
 }
-

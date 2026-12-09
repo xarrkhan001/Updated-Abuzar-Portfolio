@@ -7,9 +7,9 @@ import { ThemeProvider } from "@/components/theme-provider"
 const outfit = Outfit({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "Abuzar Khan | Software Engineer",
+  title: "Abuzar Waris Khan | Full Stack Developer & Software Engineer",
   description:
-    "Portfolio website of Abuzar Khan, a Software Engineer specializing in frontend development with React, Next.js, and Vue.js.",
+    "Portfolio of Abuzar Waris Khan — Full Stack Developer with 3+ years of experience in React.js, Next.js, Vue.js, TypeScript, Node.js, PostgreSQL, MongoDB, Electron.js, and Docker.",
   generator: 'v0.dev'
 }
 
